@@ -1,0 +1,42 @@
+{
+  "name": "dynamicqr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-ransom dynamic QR code manager with editable URLs, scan counts, and print-ready SVG/PNG export on Cloudflare Workers + D1 + KV.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply dynamicqr-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply dynamicqr-db --remote",
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "lucide-react": "^0.475.0",
+    "motion": "^14.14.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.0.0",
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,214 @@
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
+ * Direction: Bold Color-Blocked Modern (Wise / Stripe Press inspired)
+ * Zero gradients, zero neon glows, zero floating AI badges.
+ */
+@import "tailwindcss";
+
+:root {
+  /* Core Solid Surfaces */
+  --bg-page: #ffffff;
+  --bg-subtle: #f2f5f2;
+  --bg-surface: #ffffff;
+  --bg-forest: #163300;
+  --bg-forest-elevated: #1f4405;
+  --bg-lime: #9fe870;
+  --bg-lime-hover: #8be055;
+
+  /* Ink & Borders */
+  --ink-primary: #0e0f0c;
+  --ink-secondary: #454745;
+  --ink-muted: #6a6d68;
+  --ink-on-lime: #163300;
+  --ink-on-forest: #ffffff;
+  --border-hairline: #dde2dc;
+  --border-strong: #163300;
+
+  /* Component token aliases (locked to the same solid palette) */
+  --color-paper: #f2f5f2;
+  --color-paper-2: #e7ece6;
+  --color-surface: #ffffff;
+  --color-ink: #0e0f0c;
+  --color-ink-secondary: #454745;
+  --color-ink-muted: #6a6d68;
+  --color-border: #dde2dc;
+  --color-border-strong: #163300;
+  --color-accent: #163300;
+  --color-accent-hover: #214a03;
+  --color-accent-soft: #9fe870;
+  --color-accent-border: #163300;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: var(--bg-lime);
+    color: var(--ink-on-lime);
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-style: normal;
+    letter-spacing: -0.032em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Physical 3D offset block — crisp solid depth, no blurry glow */
+.block-3d {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--bg-forest);
+  box-shadow: 6px 6px 0px var(--bg-forest);
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.block-3d-subtle {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 2px 0 var(--border-hairline);
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 160ms ease,
+    box-shadow 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .block-3d-interactive:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px var(--bg-forest);
+  }
+
+  .block-3d-subtle-hover:hover {
+    transform: translateY(-2px);
+    border-color: var(--bg-forest);
+    box-shadow: 0 4px 0 var(--bg-forest);
+  }
+}
+
+/* Physical 3D offset block on dark forest surface */
+.block-3d-on-forest {
+  background-color: var(--bg-forest-elevated);
+  border: 2px solid var(--bg-lime);
+  box-shadow: 6px 6px 0px var(--bg-lime);
+}
+
+.card-tactile {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 2px 0 var(--border-hairline);
+}
+
+.card-tactile-hover {
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 150ms ease,
+    box-shadow 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-tactile-hover:hover {
+    border-color: var(--bg-forest);
+    box-shadow: 0 3px 0 var(--bg-forest);
+  }
+}
+
+/* Tactile pill buttons */
+.btn-lime {
+  background-color: var(--bg-lime);
+  color: var(--ink-on-lime);
+  font-weight: 700;
+  border: 1.5px solid var(--bg-forest);
+  box-shadow: 0 2px 0 var(--bg-forest);
+  transition:
+    transform 130ms var(--ease-out),
+    background-color 140ms ease,
+    box-shadow 130ms var(--ease-out);
+}
+
+.btn-lime:hover:not(:disabled) {
+  background-color: var(--bg-lime-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--bg-forest);
+}
+
+.btn-lime:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--bg-forest);
+}
+
+.btn-forest {
+  background-color: var(--bg-forest);
+  color: #ffffff;
+  font-weight: 600;
+  border: 1.5px solid var(--bg-forest);
+  transition:
+    transform 130ms var(--ease-out),
+    background-color 140ms ease;
+}
+
+.btn-forest:hover:not(:disabled) {
+  background-color: #214a03;
+}
+
+.btn-forest:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-press {
+  transition:
+    transform 130ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-3d,
+  .block-3d-subtle,
+  .btn-lime,
+  .btn-forest,
+  .btn-press {
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .block-3d-interactive:hover,
+  .block-3d-subtle-hover:hover,
+  .btn-lime:hover:not(:disabled),
+  .btn-lime:active:not(:disabled),
+  .btn-forest:active:not(:disabled),
+  .btn-press:active:not(:disabled) {
+    transform: none;
+  }
+}

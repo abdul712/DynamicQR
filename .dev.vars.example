@@ -1,0 +1,8 @@
+# Copy this file to .dev.vars for local development.
+# NEVER commit .dev.vars to version control.
+# In production, set these with:
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put SESSION_SECRET
+
+ADMIN_PASSWORD=change-me-local-dev
+SESSION_SECRET=replace-with-a-random-32-byte-hex-string
