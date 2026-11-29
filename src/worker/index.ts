@@ -14,6 +14,11 @@ import {
   verifyAdminPassword,
   verifySessionToken,
 } from "./auth.ts";
+import {
+  checkInquiryRateLimit,
+  createInquiry,
+  validateInquiryInput,
+} from "./inquiries.ts";
 import { logEvent } from "./logger.ts";
 import {
   ConflictError,
@@ -98,6 +103,49 @@ app.get("/health", async (c) => {
 // Public dynamic QR redirect route
 app.get("/q/:slug", handleQrRedirect);
 app.on("HEAD", "/q/:slug", handleQrRedirect);
+
+// Cloud edition inquiry capture (rate-limited)
+app.post("/api/inquiries", async (c) => {
+  const requestId = c.get("requestId");
+  const clientIp =
+    c.req.header("cf-connecting-ip") ??
+    c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "local";
+
+  const allowed = await checkInquiryRateLimit(c.env.QR_CACHE, clientIp);
+  if (!allowed) {
+    return c.json(
+      { error: "Too many requests. Please try again later.", code: "RATE_LIMITED", requestId },
+      429,
+    );
+  }
+
+  let raw: unknown;
+  try {
+    raw = await c.req.json();
+  } catch {
+    return c.json(
+      { error: "Invalid JSON payload.", code: "BAD_REQUEST", requestId },
+      400,
+    );
+  }
+
+  const validated = validateInquiryInput(raw);
+  if (!validated.ok) {
+    return c.json(
+      { error: validated.error, code: "VALIDATION_ERROR", requestId },
+      400,
+    );
+  }
+
+  const created = await createInquiry(c.env, validated.value);
+  logEvent("info", "inquiry_received", {
+    requestId,
+    inquiryId: created.id,
+    plan: validated.value.plan,
+  });
+  return c.json({ ok: true, id: created.id }, 201);
+});
 
 // Auth endpoints
 app.get("/api/auth/status", async (c) => {

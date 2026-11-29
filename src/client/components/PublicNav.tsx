@@ -1,9 +1,11 @@
 import { ArrowRight, QrCode } from "lucide-react";
+import { IS_CLOUD_EDITION } from "../lib/edition.ts";
 
 export type AppRoute =
   | "/"
   | "/help"
   | "/about"
+  | "/pricing"
   | "/privacy"
   | "/login"
   | "/dashboard";
@@ -23,6 +25,7 @@ export function PublicHeader({
     { route: "/", label: "Home" },
     { route: "/help", label: "Help" },
     { route: "/about", label: "About" },
+    ...(IS_CLOUD_EDITION ? [{ route: "/pricing" as AppRoute, label: "Pricing" }] : []),
   ];
 
   return (

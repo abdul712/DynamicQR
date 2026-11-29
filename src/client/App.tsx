@@ -21,12 +21,14 @@ import { AboutPage } from "./components/AboutPage.tsx";
 import { HelpPage } from "./components/HelpPage.tsx";
 import { HomePage } from "./components/HomePage.tsx";
 import { LoginScreen } from "./components/LoginScreen.tsx";
+import { PricingPage } from "./components/PricingPage.tsx";
 import { PrintModal } from "./components/PrintModal.tsx";
 import { PrivacyPage } from "./components/PrivacyPage.tsx";
 import type { AppRoute } from "./components/PublicNav.tsx";
 import { QrCard } from "./components/QrCard.tsx";
 import { QrModal } from "./components/QrModal.tsx";
 import { StatsBar } from "./components/StatsBar.tsx";
+import { IS_CLOUD_EDITION } from "./lib/edition.ts";
 
 const EMPTY_STATS: DashboardStats = {
   totalCodes: 0,
@@ -39,6 +41,7 @@ function parseRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/help") return "/help";
   if (clean === "/about") return "/about";
+  if (clean === "/pricing" && IS_CLOUD_EDITION) return "/pricing";
   if (clean === "/privacy") return "/privacy";
   if (clean === "/login") return "/login";
   if (clean === "/dashboard") return "/dashboard";
@@ -197,6 +200,12 @@ export function App() {
 
     if (route === "/about") {
       return <AboutPage authenticated={isAuthenticated} onNavigate={navigate} />;
+    }
+
+    if (route === "/pricing" && IS_CLOUD_EDITION) {
+      return (
+        <PricingPage authenticated={isAuthenticated} onNavigate={navigate} />
+      );
     }
 
     if (route === "/privacy") {
