@@ -16,7 +16,7 @@ DynamicQR is a self-hosted, open-source dynamic QR code manager built for restau
 
 ## 1-Click Deploy to Cloudflare (Cardless Free Tier)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/your-org/dynamicqr)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/abdul712/DynamicQR)
 
 After deploying:
 1. Open your Worker in the Cloudflare Dashboard → **Settings → Variables and Secrets**.
