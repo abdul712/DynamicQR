@@ -1,6 +1,49 @@
-# DynamicQR
+<div align="center">
 
-**Print once. Edit the destination forever. Zero subscription ransom.**
+<h1>DynamicQR — Print once, edit the link forever</h1>
+
+<a href="https://dynamicqr.mabdulrahim.workers.dev">
+  <img src="./assets/logo.svg" alt="DynamicQR Logo" width="160" height="160" />
+</a>
+
+<br />
+<br />
+
+<p>
+  <a href="https://github.com/abdul712/DynamicQR/releases"><img src="https://img.shields.io/badge/release-v1.0.0-163300?style=flat-square" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/abdul712/DynamicQR/actions/workflows/ci.yml"><img src="https://github.com/abdul712/DynamicQR/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Personal%20Use-9FE870?style=flat-square&labelColor=163300" alt="License: Personal Use" /></a>
+  <a href="https://workers.cloudflare.com/"><img src="https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1%20%2B%20KV-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers + D1 + KV" /></a>
+  <a href="https://dynamicqr.mabdulrahim.workers.dev"><img src="https://img.shields.io/badge/demo-live-0f5c46?style=flat-square" alt="Live Demo" /></a>
+</p>
+
+<p>
+  <a href="https://dynamicqr.mabdulrahim.workers.dev"><strong>Live Demo</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#core-features"><strong>Features</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#1-click-deploy-to-cloudflare"><strong>1-Click Deploy</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#local-development"><strong>Local Setup</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#api-reference"><strong>API Reference</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#license--usage-terms"><strong>License</strong></a>
+</p>
+
+<br />
+
+<a href="https://dynamicqr.mabdulrahim.workers.dev">
+  <img src="./assets/demo.gif" alt="DynamicQR Product Walkthrough" width="820" />
+</a>
+
+<p>
+  <sub>13-second walkthrough: Free Print-Ready QR Studio → Seasonal Edge Redirects → Owner Dashboard → Vector SVG / 2048px PNG Export → Help Guide (<a href="./assets/demo.mp4">Download HD MP4</a>)</sub>
+</p>
+
+</div>
+
+---
 
 DynamicQR is a self-hosted, source-available dynamic QR code manager built on a single **Cloudflare Worker + D1 + KV** deployment. Fork a copy, deploy it to your own Cloudflare account, and manage your own editable QR codes with zero expiration.
 
@@ -11,12 +54,12 @@ DynamicQR is a self-hosted, source-available dynamic QR code manager built on a 
 - **Editable Destination URLs**: Every QR code points to a permanent short link (`/q/:slug`) on your own domain. Change where it redirects anytime without reprinting menus, flyers, or yard signs.
 - **Fast Edge Redirects (KV + D1)**: Redirects resolve from Cloudflare KV at the edge in milliseconds, with automatic D1 fallback and `Cache-Control: no-store` so URL updates apply immediately.
 - **Basic, Privacy-Friendly Scan Counts**: Tracks total scans and 14-day daily rollups asynchronously via `ctx.waitUntil()` — no cookies, no user tracking, no slowdown.
-- **Print-Ready SVG & High-DPI PNG Exporter**: Built-in print studio generating crisp vector SVG and 1024px/2048px PNG files with **Error Correction Level H** (30% damage recovery), custom brand ink/paper colors, and optional CTA labels (e.g., *"SCAN FOR MENU"*).
+- **Print-Ready SVG & High-DPI PNG Exporter**: Built-in print studio generating crisp vector SVG and 1024px/2048px PNG files with **Error Correction Level H** (30% damage recovery), custom ink/paper colors, and optional CTA labels (e.g., *"SCAN FOR MENU"*).
 - **Zero Expiration**: Your QR codes live on your own Cloudflare account and never expire.
 
 ---
 
-## 1-Click Deploy to Cloudflare (Cardless Free Tier)
+## 1-Click Deploy to Cloudflare
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/abdul712/DynamicQR)
 
@@ -24,7 +67,7 @@ After deploying:
 1. Open your Worker in the Cloudflare Dashboard → **Settings → Variables and Secrets**.
 2. Add a secret named `ADMIN_PASSWORD` (and optionally `SESSION_SECRET` — a random 32+ character string).
 3. Run the D1 schema migration (`npm run db:migrate:remote`) if not automatically applied during deploy.
-4. Visit your Worker URL and sign in!
+4. Visit your Worker URL and sign in.
 
 ---
 
@@ -119,3 +162,4 @@ This repository is licensed under the **DynamicQR Personal Use Only License** ([
 ## Documentation
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — System design, data flows, and trade-offs.
 - [CRITICAL_COMPONENTS.md](./CRITICAL_COMPONENTS.md) — Security and data-integrity component registry.
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Contribution guidelines.
