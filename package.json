@@ -1,6 +1,7 @@
 {
   "name": "dynamicqr",
   "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "type": "module",
   "description": "Zero-ransom dynamic QR code manager with editable URLs, scan counts, and print-ready SVG/PNG export on Cloudflare Workers + D1 + KV.",

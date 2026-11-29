@@ -2,7 +2,9 @@
 
 **Print once. Edit the destination forever. Zero subscription ransom.**
 
-DynamicQR is a self-hosted, open-source dynamic QR code manager built for restaurants, realtors, local shops, and event hosts. It replaces \$15–\$49/mo QR SaaS tools with a single **Cloudflare Worker + D1 + KV** deployment that runs comfortably on the **Cloudflare Cardless Free Tier**.
+DynamicQR is a self-hosted, source-available dynamic QR code manager built on a single **Cloudflare Worker + D1 + KV** deployment. Fork a copy, deploy it to your own Cloudflare account, and manage your own editable QR codes with zero expiration.
+
+> **Personal Use Only:** This repository is free to self-host and manage on your own Cloudflare account for **personal, non-commercial use only**. You may not sell, resell, white-label, or monetize DynamicQR as a hosted/managed service for others. See [LICENSE](./LICENSE) for full terms.
 
 ## Core Features
 
@@ -102,6 +104,15 @@ npm run deploy
 | `GET /api/qr/:id` | Owner | Fetches a single QR code with 14-day scan history. |
 | `PATCH /api/qr/:id` | Owner | Updates destination URL, name, slug, active state, or print styling; immediately syncs KV. |
 | `DELETE /api/qr/:id` | Owner | Deletes QR code and its daily scan rollups from D1 and removes the KV entry. |
+
+---
+
+## License & Usage Terms
+
+This repository is licensed under the **DynamicQR Personal Use Only License** ([LICENSE](./LICENSE)):
+
+- **Allowed**: Download, fork, modify, and self-host on your own Cloudflare account for your own **personal, non-commercial use**.
+- **Not allowed**: Selling, reselling, white-labeling, deploying for paid clients, or offering DynamicQR as a hosted/managed SaaS service without a separate written commercial license.
 
 ---
 

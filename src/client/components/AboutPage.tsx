@@ -8,29 +8,29 @@ interface AboutPageProps {
 
 const COMPARISON = [
   {
-    feature: "Monthly cost",
-    saas: "$15–$49 / mo",
-    dynamicqr: "$0 / mo (Free Tier)",
+    feature: "Domain & data ownership",
+    saas: "Third-party lock-in",
+    dynamicqr: "Your own Cloudflare account",
   },
   {
     feature: "Edit URL after printing",
-    saas: "Paywalled",
-    dynamicqr: "Included forever",
+    saas: "Plan-gated",
+    dynamicqr: "Built-in forever",
   },
   {
-    feature: "If you stop paying",
-    saas: "Links disabled",
+    feature: "Link permanence",
+    saas: "Can expire or lock",
     dynamicqr: "Never expires",
   },
   {
     feature: "Vector SVG & 2048px PNG",
-    saas: "Pro tier only",
-    dynamicqr: "Included free",
+    saas: "Often restricted",
+    dynamicqr: "Included for every code",
   },
   {
     feature: "Scan analytics",
-    saas: "CRM bloat",
-    dynamicqr: "Simple counts",
+    saas: "Heavy trackers & bloat",
+    dynamicqr: "Simple cookie-free counts",
   },
 ];
 
@@ -46,26 +46,26 @@ export function AboutPage({ authenticated, onNavigate }: AboutPageProps) {
       <div className="bg-[var(--bg-forest)] text-white py-10 sm:py-14">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--bg-lime)] mb-2.5">
-            Zero Expiration Ransom
+            Self-Hosted · Zero Expiration
           </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
             Why DynamicQR
           </h1>
           <p className="text-sm sm:text-base text-white/75 mt-3 max-w-xl">
-            Editable links + scan counts. No $49/mo subscription.
+            Editable links + basic scan counts on your own infrastructure.
           </p>
         </div>
       </div>
 
       <main className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
-        {/* Visual 3-Stat Strip */}
+        {/* Visual 3-Feature Strip */}
         <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
           <div className="bg-[var(--bg-lime)] border-2 border-[var(--bg-forest)] rounded-2xl p-4">
             <div className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--bg-forest)]">
-              $0
+              100%
             </div>
             <div className="text-xs font-bold text-[var(--bg-forest)]/80 mt-0.5">
-              Cloudflare Free Tier
+              Owner-controlled
             </div>
           </div>
           <div className="bg-[var(--bg-subtle)] border border-[var(--border-hairline)] rounded-2xl p-4">
@@ -90,15 +90,15 @@ export function AboutPage({ authenticated, onNavigate }: AboutPageProps) {
         <section className="block-3d rounded-2xl overflow-hidden">
           <div className="px-6 py-4 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
             <h2 className="text-base font-extrabold text-[var(--ink-primary)]">
-              DynamicQR vs. Paid QR SaaS
+              Self-Hosted DynamicQR vs. Hosted QR Platforms
             </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--border-hairline)] text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-                  <th className="px-6 py-3 font-bold">Feature</th>
-                  <th className="px-6 py-3 font-bold">Paid SaaS</th>
+                  <th className="px-6 py-3 font-bold">Capability</th>
+                  <th className="px-6 py-3 font-bold">Typical QR Platform</th>
                   <th className="px-6 py-3 font-bold text-[var(--bg-forest)] bg-[var(--bg-lime)]/35">
                     DynamicQR
                   </th>

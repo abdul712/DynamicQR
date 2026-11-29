@@ -1,0 +1,33 @@
+DynamicQR Personal Use Only License (Source-Available)
+
+Copyright (c) 2026 Abdul Rahim (https://github.com/abdul712/DynamicQR)
+All rights reserved.
+
+1. Permitted Use (Personal, Non-Commercial Self-Hosting)
+   You are granted a free, non-exclusive, revocable license to download, copy,
+   modify, and deploy this software to your own Cloudflare account strictly for
+   your own personal, non-commercial use.
+
+2. Prohibited Commercial Use & Monetization
+   Without a separate written commercial license from the copyright holder, you
+   MAY NOT:
+   (a) Sell, resell, sublicense, rent, lease, or otherwise monetize this
+       software, in whole or in part, whether modified or unmodified;
+   (b) Offer this software as a hosted service, Software-as-a-Service (SaaS),
+       managed platform, or paid QR code service to third parties;
+   (c) White-label, rebrand, or distribute this software as part of a paid
+       product, client deliverable, or commercial bundle; or
+   (d) Remove or obscure copyright notices or this license file.
+
+3. Commercial Licensing
+   If you wish to use DynamicQR commercially, deploy it for clients, or offer a
+   managed/hosted version, please contact the copyright holder to obtain a
+   commercial license.
+
+4. Disclaimer of Warranty
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE
+   USE OR OTHER DEALINGS IN THE SOFTWARE.

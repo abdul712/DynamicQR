@@ -158,7 +158,7 @@ export function HomePage({ authenticated, onNavigate }: HomePageProps) {
                 transition={{ duration: 0.45, ease: EASE_OUT }}
               >
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--bg-forest)] mb-4">
-                  Cloudflare Free Tier · Zero Ransom
+                  Self-Hosted · Zero Expiration
                 </p>
 
                 <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[var(--ink-primary)] leading-[1.03] [overflow-wrap:anywhere]">
@@ -167,7 +167,7 @@ export function HomePage({ authenticated, onNavigate }: HomePageProps) {
 
                 <p className="mt-5 text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-md">
                   Editable menu &amp; flyer QR codes with simple scan counts —
-                  without paying $15–$49/mo.
+                  hosted on your own Cloudflare account.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -196,10 +196,10 @@ export function HomePage({ authenticated, onNavigate }: HomePageProps) {
                 <div className="mt-10 pt-6 border-t border-[var(--border-hairline)] grid grid-cols-3 gap-4 text-xs">
                   <div>
                     <div className="font-bold text-[var(--ink-primary)] text-sm">
-                      $0 / mo
+                      Self-hosted
                     </div>
                     <div className="text-[var(--ink-muted)] mt-0.5">
-                      Free tier
+                      Your Cloudflare
                     </div>
                   </div>
                   <div>
@@ -464,15 +464,15 @@ export function HomePage({ authenticated, onNavigate }: HomePageProps) {
                   <ul className="mt-4 space-y-2 text-sm font-semibold text-[var(--bg-forest)]">
                     <li className="flex items-center gap-2">
                       <Check className="w-4 h-4 shrink-0" />
-                      $0/mo on Cloudflare Free Tier
+                      Runs on your own Cloudflare account
                     </li>
                     <li className="flex items-center gap-2">
                       <Check className="w-4 h-4 shrink-0" />
-                      Links never deactivate
+                      Links never expire or deactivate
                     </li>
                     <li className="flex items-center gap-2">
                       <Check className="w-4 h-4 shrink-0" />
-                      No credit card required
+                      Full control over your data
                     </li>
                   </ul>
                   <button
@@ -480,7 +480,7 @@ export function HomePage({ authenticated, onNavigate }: HomePageProps) {
                     onClick={() => onNavigate("/about")}
                     className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-forest text-xs whitespace-nowrap"
                   >
-                    <span>Compare vs. SaaS</span>
+                    <span>Why self-host</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
