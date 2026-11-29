@@ -2,6 +2,8 @@ node_modules
 dist
 .wrangler
 .dev.vars
+.env.polar
+.env.cloud
 wrangler.production.jsonc
 LAUNCH_KIT.md
 *.local

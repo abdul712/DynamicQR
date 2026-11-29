@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { ArrowRight, Check, ExternalLink, X } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ExternalLink, X } from "lucide-react";
 import {
   CHECKOUT_URLS,
   CLOUDFLARE_DEPLOY_URL,
@@ -16,12 +16,22 @@ interface PricingPageProps {
 type PlanId = "setup-39" | "agency-79";
 
 export function PricingPage({ authenticated, onNavigate }: PricingPageProps) {
+  const [purchased, setPurchased] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<PlanId | null>(null);
   const [email, setEmail] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [domain, setDomain] = useState("");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("purchased") === "true") {
+      setPurchased(true);
+      toast.success("Thank you for your purchase! Check your email for next steps.");
+      window.history.replaceState({}, "", "/pricing");
+    }
+  }, []);
 
   function handlePlanAction(plan: PlanId) {
     const checkoutUrl =
@@ -92,6 +102,17 @@ export function PricingPage({ authenticated, onNavigate }: PricingPageProps) {
       </div>
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16">
+        {purchased && (
+          <div className="mb-8 flex items-start gap-3 bg-[var(--bg-lime)] border-2 border-[var(--bg-forest)] rounded-2xl p-5 text-sm text-[var(--bg-forest)]">
+            <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+            <div>
+              <strong className="font-extrabold">Purchase confirmed!</strong>{" "}
+              Thank you for supporting DynamicQR. Check your receipt email from
+              Polar — we&apos;ll follow up shortly with your setup or license
+              details.
+            </div>
+          </div>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {/* Tier 1: Personal Self-Hosted */}
           <div className="block-3d-subtle rounded-2xl p-6 flex flex-col">
